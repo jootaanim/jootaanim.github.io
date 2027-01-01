@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jootaanim Apps — 만든 앱 모아보기</title>
+  <meta name="description" content="가볍고 편하게 쓰는 안드로이드 앱 22종 모아보기" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #111111;
+      --lime: #c4fa0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--lime);
+      color: #111111;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 20px;
+      align-items: center;
+    }
+    .search {
+      flex: 1 1 220px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      font-size: 14px;
+      outline: none;
+    }
+    .search:focus { border-color: #111; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+    }
+    .icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .body { flex: 1; min-width: 0; }
+    .meta { margin-bottom: 4px; }
+    .cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4b5563;
+      background: #f3f4f6;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    h2 {
+      margin: 2px 0 4px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .arrow {
+      font-size: 15px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+    .empty {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 12px;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">ANDROID APPS · 22</span>
+      <h1>jootaanim 앱 모아보기</h1>
+      <p class="subtitle">복잡한 가입 없이 가볍고 편하게 쓰는 무료 안드로이드 앱들입니다.</p>
+    </header>
+
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="앱 이름이나 기능으로 찾기..." aria-label="앱 검색" />
+      <div class="chips" role="tablist" aria-label="카테고리">
+        <button class="chip active" data-filter="전체">전체</button>
+        <button class="chip" data-filter="키즈">키즈</button>
+        <button class="chip" data-filter="생활·기록">생활·기록</button>
+        <button class="chip" data-filter="유틸·정보">유틸·정보</button>
+        <button class="chip" data-filter="투자">투자</button>
+        <button class="chip" data-filter="게임·퍼즐">게임·퍼즐</button>
+      </div>
+    </div>
+
+    <section id="grid" class="grid">
+      <a class="card" data-cat="키즈" data-text="키즈영어친구 3D 친구들과 영어 회화·문장 교정·복습까지 한 번에 kids-video-english" href="https://jootaanim.github.io/kids-video-english/" target="_blank" rel="noopener">
+        <div class="icon">🗣️</div>
+        <div class="body">
+          <div class="meta"><span class="cat">키즈</span></div>
+          <h2>키즈영어친구</h2>
+          <p>3D 친구들과 영어 회화·문장 교정·복습까지 한 번에</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="키즈" data-text="키즈한자뚝딱 한국어문회 8급~3급 1,817자 한자 퀴즈·따라쓰기·오늘의 레슨 kids-hanja-quiz" href="https://jootaanim.github.io/kids-hanja-quiz/" target="_blank" rel="noopener">
+        <div class="icon">🖌️</div>
+        <div class="body">
+          <div class="meta"><span class="cat">키즈</span></div>
+          <h2>키즈한자뚝딱</h2>
+          <p>한국어문회 8급~3급 1,817자 한자 퀴즈·따라쓰기·오늘의 레슨</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="키즈" data-text="초간단아이스케쥴 아이들 하루 일정을 병렬 시간표로 한눈에 보기 kids-schedule" href="https://jootaanim.github.io/kids-schedule/" target="_blank" rel="noopener">
+        <div class="icon">🗓️</div>
+        <div class="body">
+          <div class="meta"><span class="cat">키즈</span></div>
+          <h2>초간단아이스케쥴</h2>
+          <p>아이들 하루 일정을 병렬 시간표로 한눈에 보기</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="초간단독서기록 제목·저자·ISBN 검색으로 1탭 완독 기록과 독서 타이머 reading-log" href="https://jootaanim.github.io/reading-log/" target="_blank" rel="noopener">
+        <div class="icon">📚</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>초간단독서기록</h2>
+          <p>제목·저자·ISBN 검색으로 1탭 완독 기록과 독서 타이머</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="초간단가계부 3초 수기 입력, 달력, 반복 내역, 월 예산·통계·CSV 백업 simple-budget" href="https://jootaanim.github.io/simple-budget/" target="_blank" rel="noopener">
+        <div class="icon">💰</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>초간단가계부</h2>
+          <p>3초 수기 입력, 달력, 반복 내역, 월 예산·통계·CSV 백업</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="초간단만보기 GPS 없이 배터리 절약하는 가벼운 무료 만보기 simple-pedometer" href="https://jootaanim.github.io/simple-pedometer/" target="_blank" rel="noopener">
+        <div class="icon">👟</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>초간단만보기</h2>
+          <p>GPS 없이 배터리 절약하는 가벼운 무료 만보기</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="초간단운동달력 운동 종류별 기록을 달력으로 한눈에 관리 my-workout" href="https://jootaanim.github.io/my-workout/" target="_blank" rel="noopener">
+        <div class="icon">🏃</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>초간단운동달력</h2>
+          <p>운동 종류별 기록을 달력으로 한눈에 관리</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="나의 주기 내 몸의 리듬을 깔끔하게 기록하는 생리 주기 앱 my-cycle" href="https://jootaanim.github.io/my-cycle/" target="_blank" rel="noopener">
+        <div class="icon">🌸</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>나의 주기</h2>
+          <p>내 몸의 리듬을 깔끔하게 기록하는 생리 주기 앱</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="초간단 큰글씨메모장 18~44sp 큰 글씨, 컬러 라벨, 받아쓰기·체크리스트 메모 big-note" href="https://jootaanim.github.io/big-note/" target="_blank" rel="noopener">
+        <div class="icon">📝</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>초간단 큰글씨메모장</h2>
+          <p>18~44sp 큰 글씨, 컬러 라벨, 받아쓰기·체크리스트 메모</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="초간단 큰글씨시계 어르신도 한눈에 보는 초대형 시계와 타이머 big-clock" href="https://jootaanim.github.io/big-clock/" target="_blank" rel="noopener">
+        <div class="icon">⏰</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>초간단 큰글씨시계</h2>
+          <p>어르신도 한눈에 보는 초대형 시계와 타이머</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="초간단 교대근무달력 반복 교대 패턴을 1년치 자동으로 채우는 근무표 shift-calendar" href="https://jootaanim.github.io/shift-calendar/" target="_blank" rel="noopener">
+        <div class="icon">📅</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>초간단 교대근무달력</h2>
+          <p>반복 교대 패턴을 1년치 자동으로 채우는 근무표</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="생활·기록" data-text="큰글씨지하철노선도 큰 글씨로 편하게 보는 지하철 노선도 subway-map" href="https://jootaanim.github.io/subway-map/" target="_blank" rel="noopener">
+        <div class="icon">🚇</div>
+        <div class="body">
+          <div class="meta"><span class="cat">생활·기록</span></div>
+          <h2>큰글씨지하철노선도</h2>
+          <p>큰 글씨로 편하게 보는 지하철 노선도</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="유틸·정보" data-text="초간단 QR코드 스캔 오프라인 QR·바코드 스캔과 QR 코드 만들기 qr-scan" href="https://jootaanim.github.io/qr-scan/" target="_blank" rel="noopener">
+        <div class="icon">📷</div>
+        <div class="body">
+          <div class="meta"><span class="cat">유틸·정보</span></div>
+          <h2>초간단 QR코드 스캔</h2>
+          <p>오프라인 QR·바코드 스캔과 QR 코드 만들기</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="유틸·정보" data-text="초간단 퍼센트 계산기 할인·증감·비율 등 6가지 퍼센트 실시간 계산 percent-calc" href="https://jootaanim.github.io/percent-calc/" target="_blank" rel="noopener">
+        <div class="icon">％</div>
+        <div class="body">
+          <div class="meta"><span class="cat">유틸·정보</span></div>
+          <h2>초간단 퍼센트 계산기</h2>
+          <p>할인·증감·비율 등 6가지 퍼센트 실시간 계산</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="유틸·정보" data-text="초간단OTT인기순위 주요 OTT 플랫폼 인기 순위를 한눈에 비교 ott-rank" href="https://jootaanim.github.io/ott-rank/" target="_blank" rel="noopener">
+        <div class="icon">🎬</div>
+        <div class="body">
+          <div class="meta"><span class="cat">유틸·정보</span></div>
+          <h2>초간단OTT인기순위</h2>
+          <p>주요 OTT 플랫폼 인기 순위를 한눈에 비교</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="유틸·정보" data-text="5대 신문 인기 사설·칼럼 조선·중앙·동아·경향·한겨레 인기 사설·칼럼 모아보기 opinion-ranking" href="https://jootaanim.github.io/opinion-ranking/" target="_blank" rel="noopener">
+        <div class="icon">📰</div>
+        <div class="body">
+          <div class="meta"><span class="cat">유틸·정보</span></div>
+          <h2>5대 신문 인기 사설·칼럼</h2>
+          <p>조선·중앙·동아·경향·한겨레 인기 사설·칼럼 모아보기</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="투자" data-text="VCP돌파 투자노트 Stage 2 추세와 VCP 변동성 축소 패턴 종목 노트 vcp-note" href="https://jootaanim.github.io/vcp-note/" target="_blank" rel="noopener">
+        <div class="icon">📈</div>
+        <div class="body">
+          <div class="meta"><span class="cat">투자</span></div>
+          <h2>VCP돌파 투자노트</h2>
+          <p>Stage 2 추세와 VCP 변동성 축소 패턴 종목 노트</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="투자" data-text="테스타 투자노트 5·25·75일 이평선, 백테스트·3:1 손익비 계산기 testa-note" href="https://jootaanim.github.io/testa-note/" target="_blank" rel="noopener">
+        <div class="icon">📊</div>
+        <div class="body">
+          <div class="meta"><span class="cat">투자</span></div>
+          <h2>테스타 투자노트</h2>
+          <p>5·25·75일 이평선, 백테스트·3:1 손익비 계산기</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="게임·퍼즐" data-text="초간단 스도쿠 매일 가볍게 즐기는 클래식 9×9 스도쿠 sudoku" href="https://jootaanim.github.io/sudoku/" target="_blank" rel="noopener">
+        <div class="icon">🔢</div>
+        <div class="body">
+          <div class="meta"><span class="cat">게임·퍼즐</span></div>
+          <h2>초간단 스도쿠</h2>
+          <p>매일 가볍게 즐기는 클래식 9×9 스도쿠</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="게임·퍼즐" data-text="초간단 2048 실행 취소·자동 저장 지원 3×3·4×4·5×5 퍼즐 game-2048" href="https://jootaanim.github.io/game-2048/" target="_blank" rel="noopener">
+        <div class="icon">🧩</div>
+        <div class="body">
+          <div class="meta"><span class="cat">게임·퍼즐</span></div>
+          <h2>초간단 2048</h2>
+          <p>실행 취소·자동 저장 지원 3×3·4×4·5×5 퍼즐</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="게임·퍼즐" data-text="초간단 블록 퍼즐 8×8·10×10 콤보 보너스 블록 퍼즐 block-puzzle" href="https://jootaanim.github.io/block-puzzle/" target="_blank" rel="noopener">
+        <div class="icon">🧱</div>
+        <div class="body">
+          <div class="meta"><span class="cat">게임·퍼즐</span></div>
+          <h2>초간단 블록 퍼즐</h2>
+          <p>8×8·10×10 콤보 보너스 블록 퍼즐</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+      <a class="card" data-cat="게임·퍼즐" data-text="초간단 워터 소트 색깔 물병을 정리하는 깔끔한 힐링 퍼즐 water-sort" href="https://jootaanim.github.io/water-sort/" target="_blank" rel="noopener">
+        <div class="icon">💧</div>
+        <div class="body">
+          <div class="meta"><span class="cat">게임·퍼즐</span></div>
+          <h2>초간단 워터 소트</h2>
+          <p>색깔 물병을 정리하는 깔끔한 힐링 퍼즐</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    </section>
+    <p id="empty" class="empty">조건에 맞는 앱이 없습니다.</p>
+
+    <footer>
+      <span>운영자: psdus</span>
+      <span>문의: <a href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a></span>
+      <a href="https://github.com/jootaanim" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+    </footer>
+  </main>
+
+  <script>
+    const search = document.getElementById('search');
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    const empty = document.getElementById('empty');
+    let cat = '전체';
+
+    function apply() {
+      const q = (search.value || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(c => {
+        const matchCat = cat === '전체' || c.dataset.cat === cat;
+        const matchText = !q || (c.dataset.text || '').toLowerCase().includes(q);
+        const ok = matchCat && matchText;
+        c.style.display = ok ? 'flex' : 'none';
+        if (ok) shown++;
+      });
+      empty.style.display = shown ? 'none' : 'block';
+    }
+
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      chips.forEach(x => x.classList.remove('active'));
+      ch.classList.add('active');
+      cat = ch.dataset.filter;
+      apply();
+    }));
+    search.addEventListener('input', apply);
+  </script>
+</body>
+</html>
