@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문의하기 · 초간단 스피커 물빼기</title>
+<meta name="description" content="초간단 스피커 물빼기 앱 운영자 문의처 — 이메일 psdus0331@gmail.com, 운영자 psdus">
+<style>
+  :root { color-scheme: light dark; --bg: #f2f4f6; --card: #fff; --text: #191f28; --quiet: #4e5968; --line: #e5e8eb; --blue: #3182f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17171c; --card: #202127; --text: #f2f4f6; --quiet: #b0b8c1; --line: #2e3138; --blue: #4c9aff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif; line-height: 1.65; word-break: keep-all; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  nav a { text-decoration: none; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; }
+  nav a[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+  .card { background: var(--card); border-radius: 22px; padding: 28px 24px; margin-bottom: 18px; }
+  h1 { font-size: 25px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { font-size: 17px; margin: 26px 0 8px; }
+  p, li { font-size: 15px; }
+  .sub { color: var(--quiet); margin: 0 0 18px; font-size: 14px; }
+  .muted { color: var(--quiet); font-size: 13px; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14.5px; }
+  th { width: 112px; text-align: left; vertical-align: top; color: var(--quiet); font-weight: 600; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+  td { vertical-align: top; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+  a { color: var(--blue); }
+  .email { font-size: 18px; font-weight: 800; letter-spacing: 0.01em; text-decoration: none; color: var(--blue); }
+  code { background: var(--line); border-radius: 6px; padding: 1px 5px; font-size: 13px; }
+  footer { margin-top: 26px; color: var(--quiet); font-size: 12.5px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="페이지 안내">
+    <a href="./">앱 소개</a>
+    <a href="contact.html" aria-current="page">문의하기</a>
+    <a href="privacy-policy.html">개인정보처리방침</a>
+  </nav>
+
+  <div class="card">
+    <h1>문의하기 (Contact)</h1>
+    <p class="sub">초간단 스피커 물빼기 앱 운영자에게 직접 문의할 수 있는 연락처입니다.</p>
+
+    <table>
+      <tr>
+        <th>운영자</th>
+        <td><b>psdus</b> — 개인 개발자<br><span class="muted">초간단 스피커 물빼기는 개인이 만든 무료 스피커 청소 도구 앱입니다.</span></td>
+      </tr>
+      <tr>
+        <th>이메일</th>
+        <td><a class="email" href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a><br><span class="muted">앱 오류 신고, 소리가 나지 않는 기기 정보, 정책·개인정보 문의는 이 주소로 보내 주세요.</span></td>
+      </tr>
+      <tr>
+        <th>앱 정보</th>
+        <td>초간단 스피커 물빼기 (Simple Speaker Cleaner) · Android · 패키지 <code>com.jootaanim.speakercleaner</code></td>
+      </tr>
+    </table>
+
+    <h2>초간단 스피커 물빼기란?</h2>
+    <p>물에 젖거나 먼지가 낀 휴대폰 스피커에서 큰 버튼 하나로 <strong>저주파 펄스 소리</strong>를 틀어 물방울을 밀어내는 무료 도구 앱입니다. 물 빼기(165~280Hz · 30초), 먼지 청소(300~600Hz · 30초), 강력 진동(저주파 + 기기 진동 · 40초) 세 가지 모드와 청소 후 확인용 좌/우 스피커 소리 확인을 제공합니다. 회원가입·로그인이 없고, 설정과 기록은 기기 안에만 저장됩니다.</p>
+
+    <h2>소리가 작게 들릴 때</h2>
+    <ul>
+      <li>기기의 <strong>미디어 볼륨</strong>을 최대로 올려 주세요. 앱은 볼륨을 임의로 바꾸지 않습니다.</li>
+      <li>휴대폰을 <strong>스피커가 아래를 향하도록</strong> 살짝 기울여 들고 사용해 보세요.</li>
+      <li>케이스가 스피커 구멍을 막고 있지 않은지 확인해 주세요.</li>
+      <li>청소 후 ‘좌 / 우 스피커 소리 확인’으로 소리가 깨끗한지 확인할 수 있습니다.</li>
+    </ul>
+
+    <h2>앱 정보</h2>
+    <ul>
+      <li>버전: 1.0.0</li>
+      <li>요금: 무료 (화면 하단 Google AdMob 배너 광고 표시 · 결제 기능 없음)</li>
+      <li>개인정보처리방침: <a href="privacy-policy.html">privacy-policy.html</a></li>
+    </ul>
+  </div>
+
+  <footer>© 2027 초간단 스피커 물빼기 · <a href="./">홈으로</a></footer>
+</main>
+</body>
+</html>
