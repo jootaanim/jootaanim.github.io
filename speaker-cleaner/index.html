@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단 스피커 물빼기 — 큰 버튼 하나로 스피커 물 빼기</title>
+<meta name="description" content="초간단 스피커 물빼기: 한 번 누르면 저주파 펄스로 스피커에 고인 물과 먼지를 빼 줍니다. 모드 3종, 좌/우 스피커 소리 확인, 10개 언어 지원, 설정과 기록은 기기 내부에만 저장됩니다.">
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#4E5968; --muted:#8B95A1; --blue:#3182F6; --blue-deep:#1B64DA; --blue-soft:#E8F3FF; --mint:#0E9F6E; --mint-soft:#D9F7EA; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.65; word-break:keep-all; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding: 4px 4px 24px; gap:12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+  .brand img { width:38px; height:38px; border-radius:12px; }
+  header nav a { color:var(--sub); text-decoration:none; font-size:14px; font-weight:600; margin-left:14px; }
+  .hero { background:var(--card); border-radius:28px; padding:40px 32px; text-align:center; box-shadow:0 2px 12px rgba(25,31,40,.05); }
+  .hero img.app { width:112px; height:112px; border-radius:28px; box-shadow:0 8px 24px rgba(49,130,246,.25); }
+  .hero h1 { font-size:38px; margin:18px 0 8px; letter-spacing:-.03em; }
+  .hero p { color:var(--sub); font-size:17px; margin:0 auto; max-width:600px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px; }
+  .badge { background:var(--ground); color:#3D4A5C; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; }
+  .badge.blue { background:var(--blue-soft); color:var(--blue-deep); }
+  .badge.mint { background:var(--mint-soft); color:#0B7A55; }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:36px 4px 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:22px; padding:22px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  .card h3 { font-size:17px; margin:0 0 6px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--sub); font-size:14px; }
+  .notice { background:var(--card); border-radius:22px; padding:22px; margin-top:12px; font-size:14px; color:var(--sub); }
+  .notice strong { color:var(--text); }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:36px; }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="icon-512.png" alt="초간단 스피커 물빼기 아이콘"> 초간단 스피커 물빼기</div>
+    <nav>
+      <a href="contact.html">문의하기</a>
+      <a href="privacy-policy.html">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img class="app" src="icon-512.png" alt="초간단 스피커 물빼기 앱 아이콘">
+    <h1>초간단 스피커 물빼기</h1>
+    <p>휴대폰 스피커에 물이 들어갔거나 먼지가 끼었을 때, 큰 버튼 하나만 누르면 저주파 펄스 소리로 물방울을 밀어내는 무료 도구 앱입니다.</p>
+    <div class="badges">
+      <span class="badge blue">원 터치 물 빼기</span>
+      <span class="badge">모드 3종</span>
+      <span class="badge">30초 · 40초 진행 링</span>
+      <span class="badge mint">회원가입 없음</span>
+      <span class="badge">10개 언어 지원</span>
+      <span class="badge">기록은 기기 내부에만</span>
+    </div>
+  </section>
+
+  <h2>무엇을 해 주나요?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>물 빼기 (30초)</h3>
+      <p>165~280Hz 저주파 삼각파 펄스를 부드럽게 스윕해 스피커에 고인 물방울을 밀어냅니다.</p>
+    </div>
+    <div class="card">
+      <h3>먼지 청소 (30초)</h3>
+      <p>300~600Hz 사인파 펄스로 스피커 구멍에 낀 먼지와 때를 털어냅니다.</p>
+    </div>
+    <div class="card">
+      <h3>강력 진동 (40초)</h3>
+      <p>110~160Hz 저주파 저음에 기기 진동 펄스를 함께 울려 물기를 더 강하게 빼 줍니다.</p>
+    </div>
+    <div class="card">
+      <h3>좌 / 우 스피커 소리 확인</h3>
+      <p>청소 후 880Hz 차임을 왼쪽 → 오른쪽 순서로 울려 양쪽 스피커가 깨끗한지 확인합니다.</p>
+    </div>
+    <div class="card">
+      <h3>진행 링과 남은 시간</h3>
+      <p>커다란 원형 버튼 둘레에 진행 링과 남은 초가 표시되고, 버튼을 다시 누르면 멈춥니다.</p>
+    </div>
+    <div class="card">
+      <h3>청소 기록</h3>
+      <p>언제·어떤 모드로·얼마나 청소했는지 기기 안에만 저장되고, 기록 화면에서 전체 삭제할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>안전하게 쓰는 방법</strong> — 미디어 볼륨을 최대로 올리고 스피커를 아래로 향하게 두세요. 앱은 볼륨을 임의로 바꾸지 않고, 최대 진폭을 제한해 찌그러진 소리를 밀어 넣지 않습니다. 물에 오래 담근 기기·방수 기능이 없는 기기는 제조사 안내를 먼저 확인해 주세요.
+  </div>
+
+  <div class="notice">
+    <strong>무료 · 광고</strong> — 모든 기능을 무료로 제공하며 화면 아래에 Google AdMob 배너 광고가 표시됩니다. 성인용(18세 이상) 광고는 요청하지 않습니다. 설정과 기록은 이 기기에만 저장되며 회원가입·로그인이 없습니다.
+    <br><a href="privacy-policy.html">개인정보처리방침</a> · <a href="contact.html">문의하기 (psdus0331@gmail.com)</a>
+  </div>
+
+  <footer>© 2027 초간단 스피커 물빼기 · com.jootaanim.speakercleaner</footer>
+</div>
+</body>
+</html>
